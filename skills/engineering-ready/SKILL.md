@@ -1,11 +1,18 @@
 ---
 name: engineering-ready
-description: Establishes a minimal, stack-aware engineering foundation with approved tooling, Git hooks, CI, PR guidance and aligned agent docs. Use when making a new or existing project engineering-ready, adding development guardrails, or preparing a repository for agent-assisted development without building the application.
+description: Establishes or reviews a minimal, stack-aware engineering foundation covering tooling, Git hooks, CI, PR guidance and aligned docs. Use for approved setup or read-only engineering-readiness reviews of a full project or an implementation's affected area.
 ---
 
 # Engineering Ready
 
 Make the development process executable, not just documented. Adapt to the repository; do not copy a fixed Python/GitHub starter kit into every project.
+
+## Choose the mode first
+
+- Default invocation or an explicit setup request: follow the setup workflow below, including inspection and plan approval before changes.
+- `review`, an inspection-only request, or an implementation wrap-up review: read [the review workflow](references/review.md) relative to this skill directory and follow it instead. Full-project and affected-area reviews are read-only; do not continue into setup, documentation updates or remediation afterward.
+- Examples: `/skill:engineering-ready review` for the full project; `/skill:engineering-ready review affected-area <accepted scope and changed paths>` for bounded implementation wrap-up. Natural-language requests work too; these arguments are instructions, not a CLI parser.
+- If the request mixes review and fixes or leaves the intended mode unclear, clarify before writes. A review request alone never authorizes setup or remediation.
 
 ## Boundaries
 
@@ -66,7 +73,7 @@ Present one concise plan: affected files, dependencies and rationale, checks at 
 | Stage | Establish |
 | --- | --- |
 | Before implementation | Goal, boundaries, concrete acceptance cases, relevant context and human-approved plan. |
-| During development | Task branch, focused real tests, small steps, affected docs updated with the change. |
+| During development | Agreed branch model (including trunk-based work), focused real tests, small steps, affected docs updated with the change. |
 | At commit | Fast formatting/lint and staged-secret checks; document installation and restaging after formatter changes. |
 | At PR | Independent CI: locked install, format check, lint, real tests and approved secret/dependency/code security scans. |
 | Before merge | Required green checks and human review/merge, enforced remotely only where configured and verified. |

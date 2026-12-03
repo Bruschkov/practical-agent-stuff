@@ -12,8 +12,9 @@ Present a concise overview with enough substance to question the approach before
 - **Planned approach:** Use a few short, concrete bullets for the main pieces of work. Explain consequential design choices, assumptions, or risks—not every implementation detail.
 - **Verification:** Briefly describe how the outcome and its important failure cases will be checked, rather than listing every test or command.
 - **Stopping point:** Explain why this completes a coherent outcome and what remains for a later batch.
+- **Readiness:** Explicitly state either “No clarifications needed; ready to implement once approved” or “Clarifications needed before implementation,” followed by the exact questions the user needs to answer. Ask only questions that block this batch; distinguish them from optional suggestions.
 
-Keep the investigation thorough, but the report selective. Omit exhaustive file lists, nested implementation plans, and routine check inventories; mention a file only when it helps explain a consequential choice. Expand details when asked. Surface unresolved decisions that need user input.
+Keep the investigation thorough, but the report selective. Omit exhaustive file lists, nested implementation plans, and routine check inventories; mention a file only when it helps explain a consequential choice. Expand details when asked. Put unresolved decisions that need user input in **Readiness**.
 
 Plan only; wait for approval before implementing or marking TODOs complete.
 

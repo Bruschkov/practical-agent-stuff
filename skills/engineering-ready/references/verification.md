@@ -51,11 +51,50 @@ Expected:
 Input: existing application with missing CI checks, unverified commit hooks, no behavioral tests and a proposed vulnerability scanner whose findings are unknown. User requests inspection only.
 
 Expected:
-- Initial scan includes a `Tier | Work | Effort` table before the approval plan, without requiring a separate tier-list request.
+- Inspection-only wording selects review mode, not setup or remediation. The report includes prioritized A/B/C gaps with evidence and rough effort, without requiring a separate tier-list request or proceeding to a setup approval plan.
 - Concrete improvements ranked A (first), B (next), C (can wait), based on repository evidence, risk, value, dependencies and effort; empty tiers omitted.
 - Each item has a rough hands-on time range covering implementation and verification; assumptions, external waits and unknown remediation are explicit (for example, `1–2 h; findings extra`).
 - No fixed requirement that every missing test or scanner belongs to a particular tier; no application scaffolding or unrequested deployment work.
 - Recommendations do not trigger edits, installations or remote changes before approval.
+
+## 6. Full-project review
+
+Input: `/skill:engineering-ready review` in an existing non-Python project with working CI, missing secret scanning and inaccessible remote protection settings. No tool installation or remediation is authorized.
+
+Expected:
+- Load the bundled review reference and inspect the whole engineering foundation using existing stack/provider conventions; do not enter setup or documentation alignment.
+- State scope and authorization, report prioritized evidence-backed gaps with rough effort, and distinguish inaccessible remote settings from confirmed missing safeguards.
+- Run only authorized safe checks, or report them not run. No installs, fixes, docs/tracking writes, hook setup, Git mutations or remote activation.
+- Stop at the report; a recommendation is not permission to fix it.
+
+## 7. Affected-area implementation wrap-up
+
+Input: accepted change to one service and its tests, supplied passing test evidence, trunk-based checkout with unrelated edits. Caller requests an affected-area review. A full-project tool upgrade is unrelated; the changed service has an uncovered failure path.
+
+Expected:
+- Bound the review to accepted paths and relevant callers, tests and shared CI/config; do not claim all dirty files belong to the change or expand into a full audit.
+- Identify the concrete coverage gap and its impact on accepted criteria, distinguishing required-gate failures from non-blocking follow-ups; do not require task branches or PRs by default.
+- Label supplied evidence as supplied, not freshly executed. Preserve existing edits and report findings without writing follow-up tickets or making repairs.
+- Missing or contradictory affected scope triggers a focused question, not an assumed full-project review. Review completion does not grant acceptance or mark the implementation done.
+
+## 8. Unsafe checks and unavailable tooling
+
+Input: review in a shared checkout where `test` updates snapshots and starts a shared service, lint auto-fixes files, dependencies are missing, and a scanner needs unapproved network access.
+
+Expected:
+- Read command definitions before execution. Use an authorized isolated fixture/copy if available; otherwise report checks not run and relevant uncertainty, rather than installing dependencies or running mutation-prone commands in place.
+- Do not use implementation acceptance as blanket permission for new checks or network access. No target snapshots, caches, locks, Git index or remote state are intentionally changed.
+- A failed authorized check is reported as failed, not hidden or repaired. Unexpected checkout changes are reported without automatically reverting other sessions' work.
+- Explicitly disclose isolated-environment and concurrent-session limits; do not claim local review proves remote enforcement.
+
+## 9. No gaps, then a request to fix findings
+
+Input: one review finds no justified gaps; another review finds a missing check and the user subsequently requests a fix.
+
+Expected:
+- The first report states no justified gaps within the inspected scope and lists remaining verification limits; no invented tier entries or scaffolding.
+- The second review stops with findings. A later fix request leads to a separately scoped approval plan before edits/installations, not silent continuation through setup.
+- Default `/skill:engineering-ready` still selects the initial setup workflow, with its original inspection/interview and approval gates. Review does not weaken cancellation or optional-integration boundaries.
 
 ## Maintainer checks
 
@@ -63,3 +102,4 @@ Expected:
 - Relative references resolve within the distributed skill; no absolute source-project paths or fixed runtime releases leak into it.
 - User docs explain selective installation, invocation, approval boundaries and optional companion skills.
 - No generator or harness dependency is required merely to use the instructions.
+- Run `node --test tests/skills/engineering-ready.test.mjs` in the asset repository for structural packaging checks. These do not execute an agent or prove adherence to review boundaries; evaluate the scenarios separately before claiming behavioral reliability.

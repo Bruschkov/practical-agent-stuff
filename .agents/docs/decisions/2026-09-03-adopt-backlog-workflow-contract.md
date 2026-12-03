@@ -8,7 +8,7 @@ decision-makers: Bruschkov
 
 ## Deprecation
 
-Devflow was retired as a failed experiment. This record preserves historical rationale only; its requirements and verification results do not apply to the proposed manual skills. See the [new workflow roadmap](../../../WORKFLOW-ROADMAP.md). Historical source and documentation are recoverable at commit `7592e4e2240a155e7601bec4e1faa3a528065796`.
+Devflow was retired as a failed experiment. This record preserves historical rationale only; its requirements and verification results do not apply to the proposed manual skills. See [planned replacement work](../../../TODO.md). Historical source and documentation are recoverable at commit `7592e4e2240a155e7601bec4e1faa3a528065796`.
 
 ## Context and Problem Statement
 

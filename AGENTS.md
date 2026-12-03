@@ -7,7 +7,7 @@ Versioned coding-agent assets used selectively across projects.
 - Node.js built-in test runner for contract tests; Pi extensions target `@earendil-works/pi-coding-agent`.
 
 ## Build & Test
-- Tests: `node --test tests/pi-extensions/*/contract.test.mjs`.
+- Tests: `node --test tests/skills/*.test.mjs tests/pi-extensions/*/contract.test.mjs`.
 - Lint: none configured.
 - Build: none configured; Pi loads extension source directly.
 
