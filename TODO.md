@@ -2,7 +2,7 @@
 
 Build a TODO-first, backend-neutral refinement and implementation workflow. Source skills, guided Markdown evaluations and Backlog.md CLI completion/dependency checks are complete. Evaluation evidence and limits: `tests/skills/workflow.evaluations.md`.
 
-Remaining work: published installation verification and prompt migration. MCP tracking remains unverified.
+Next ready batch: retire the seven legacy prompt templates and finish migration documentation; the published-installation prerequisite is complete. Handoff configuration ergonomics remain deferred. Global/symlink installations and MCP tracking remain unverified; evaluation evidence and limits stay in `tests/skills/workflow.evaluations.md`.
 
 ## 1. Establish shared work-tracking instructions
 
@@ -46,8 +46,8 @@ Remaining work: published installation verification and prompt migration. MCP tr
 - [x] Verify actual Backlog.md CLI completion, own-claim release and unfinished/missing/satisfied dependency handling. Evidence and limits: `tests/skills/workflow.evaluations.md`; MCP tracking remains unverified.
 - [x] Pilot independent parallel work in one checkout, including competing claims, edits between inspection and patch, and shared-test-resource interference. Verified across 16 guided invocations; evidence and observed limits: `tests/skills/workflow.evaluations.md`. No race-free coordination claim.
 - [x] Verify selective local `skills` copy installation, shared-reference resolution, and explicit-path invocation from disposable installed locations for each workflow skill independently.
-- [ ] Verify conventional installed discovery and remote README installation/usage examples after publication; global/symlink installations remain unverified and existing user-global copies unchanged.
-- [ ] Once replacements are verified, delete all seven prompt templates: `backlog-from-requirement`, `backlog-from-handoff`, `backlog-start-task`, `todo_next`, `todo_create`, `update_todo`, and `update_context`. Use `refine` for work creation, `implement` for execution and wrap-up, and `agent-docs` for standalone context maintenance. Remove obsolete prompt installation/docs references; document cleanup of installed copies or symlinks. Keep no redundant prompt wrappers.
+- [x] Verify published remote installation and conventional Pi discovery: all six selective installs, all-skills install, independent workflow invocation and trusted/ignored project discovery passed. Updated README installation guidance; repository tests passed 16/16. Evidence and limits: `tests/skills/workflow.evaluations.md`. Existing user-global copies unchanged.
+- [ ] Retire legacy prompts (replacement verification complete): delete all seven prompt templates: `backlog-from-requirement`, `backlog-from-handoff`, `backlog-start-task`, `todo_next`, `todo_create`, `update_todo`, and `update_context`. Use `refine` for work creation, `implement` for execution and wrap-up, and `agent-docs` for standalone context maintenance. Remove obsolete prompt installation/docs references; document cleanup of installed copies or symlinks. Keep no redundant prompt wrappers.
 
 ## Deferred
 

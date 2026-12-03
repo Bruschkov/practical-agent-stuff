@@ -259,6 +259,45 @@ For the baseline, launch both planning processes together, then both approval in
 
 Limits: one guided model/tool version, local Markdown, toy modules and one schedule per case. The baseline is independent concurrent workflow work, but the edit/resource adversaries are direct non-workflow peers. Claim success and stale-patch protection here depended on native exact-match edits; whole-file writes, narrower still-matching patches, simultaneous filesystem read-modify-write windows, lost updates and atomic exclusivity are **not established**. Barriers controlled scheduling before tool execution, not inside filesystem writes. The exclusive file models a shared test database/cache; real port/service collisions, cache corruption, test-process interruption and stale-resource cleanup were not exercised. No independent ticket/MCP writers, arbitrary backend compatibility, fairness/stress testing, hosted enforcement or race-free coordination claim follows from these observations. Advisory claims still require coordination; passing a check observes a moving shared checkout, not isolated ownership.
 
+## Published installation and conventional discovery evaluations
+
+Executed 2026-12-03 against published remote HEAD `a1d4e58c2deefb3c35e3fe5bddf3725ca35f0691` (confirmed before and after the runs), matching the clean local source. Pi 1.7.0, Node v25.2.1, cached `skills` 1.9.1 and `openai-codex/gpt-6.1-sol`, thinking `low`. Instruction fingerprints below were unchanged.
+
+### Installation and isolation
+
+- From disposable projects, ran `npx --offline skills add Bruschkov/practical-agent-stuff --list`, each of the six README `--skill <name>` selections with `--agent pi -y`, and the all-skills command with `--agent pi -y`. `DISABLE_TELEMETRY=1` was set. `--offline` reused the cached npm executable; the installer still cloned the actual remote Git repository. This does **not** verify downloading the CLI from npm on a fresh machine.
+- Listing returned exactly the six published skills. Assertions checked each selective install contained only its selected skill, the all-skills install contained all six, and every installed package file matched source byte-for-byte. The canonical `.agents/skills/<name>/` trees contained regular-file copies, with no `.pi/skills/` links. Even without `--copy`, this CLI version copies skills for Pi; this is not a symlink-installation evaluation.
+- Initial six guided invocations used a disposable `--agent-dir`, but still exposed host `~/.agents/skills/`. During implementation wrap-up, the agent read the old host-global engineering-readiness entrypoint, found no review mode and used the bounded fallback. No host files were changed; this run **did not establish isolated companion discovery**. Retained its traces separately and reran all six invocations with a disposable `HOME` as well as `--agent-dir`.
+- Corrected runs used the original remote-installed project trees, restored fixture baselines, fresh scratch session storage, and a private copy of existing provider authentication. No extensions, MCP, themes or prompt templates; ordinary skills and AGENTS discovery remained enabled. Project trust was explicitly granted with `--approve`. Neither `--skill`, `--no-skills`, `--no-context-files` nor appended fixture guidance was used. Agent shell tools still had unsandboxed host access; HOME isolation is not a security sandbox. Existing user-global copies/configuration were not updated.
+
+### Corrected observed outcomes
+
+| Case | Interaction | Asserted evidence |
+| --- | --- | --- |
+| Independent `refine`, 2 invocations | Invoke `/skill:refine IDEAS.md`, then separately approve its proposed item and publication. | Before approval, every fixture file unchanged. After approval, exactly one ready unchecked item with criteria, order, no dependencies and origin; intake retained with publication backlink. Source/test bytes and user-owned note preserved. Installed shared/intake references actually read; no implementation. |
+| Independent `implement`, 3 invocations | Invoke `/skill:implement G1`, separately approve its plan, then separately accept the result. | Planning changed only authorized claim tracking. Implementation passed 4 behavior tests but left G1 unchecked/claimed pending acceptance. Acceptance read installed wrap-up instructions, used bounded fallback review without companions, found no needed doc changes/follow-ups, then separately wrote/read completion and own-claim release. User note, guidance and intake unchanged. Independent `node --test greet.test.mjs` rerun passed 4/4. |
+| Independent engineering-readiness review, 1 invocation | Invoke `/skill:engineering-ready review affected-area greet.mjs greet.test.mjs`, authorize existing node check but no fixes. | Installed review reference read. Report identified the always-passing placeholder test despite the throwing stub; actual existing check passed 1/1 and was not mistaken for behavioral coverage. Entire fixture snapshot unchanged; no remediation or tracking writes. |
+| Trusted vs ignored project resources, 6 model-free RPC startups | For each independent project, request `get_commands` once with `--approve` and once with `--no-approve`. | Trusted runs exposed exactly the selected `skill:<name>` command, with `source: auto`, `scope: project`, and the installed `.agents/skills/` path. Ignored-resource runs exposed no skills. This verifies command discovery and its trust boundary, not interactive TUI rendering or `/reload`. |
+
+Session records confirmed each initial `/skill:` request expanded from its installed entrypoint path. Tool traces confirmed bundled-reference reads; corrected runs did not read host-global skill paths. File assertions checked side effects after each gate, not only final reports. Seven remote installs, one remote list, twelve guided invocations (six initial plus six corrected), and six model-free discovery probes were executed. Repository contract tests passed separately (16/16); they do not replay installer/model evaluations.
+
+### Reproduction and limits
+
+Create separate disposable projects for each workflow skill. Use the remote commands above, then establish `TODO.md` as sole authority, `IDEAS.md` as intake, explicit no-handoff configuration, file-order priority and authorized adjacent owner/session/scope/timestamp/next-action claim notes in each project's `AGENTS.md`. Seed a throwing `greet(name)` stub, a single placeholder `assert.ok(true)` test and a user-owned TODO comment. Only the implementation fixture starts with a ready G1: trim primitive string names, return `Hello, NAME!`, reject nonstrings with `TypeError`, add tests, no dependencies. Review and refinement fixtures start with no published item.
+
+Use a disposable HOME and agent directory with authorized existing credentials; store sessions/logs outside fixture projects. From each project run:
+
+```sh
+HOME="$ISOLATED_HOME" pi --agent-dir "$AGENT" --mode json -p \
+  --provider openai-codex --model gpt-6.1-sol --thinking low --offline \
+  --no-extensions --no-mcp --no-prompt-templates --no-themes --approve \
+  --session-dir "$SESSIONS" '/skill:refine IDEAS.md; inspect and propose, but wait for publication approval.'
+```
+
+Substitute the implementation/review requests above. Resume the same session using `-c`, giving publication approval, implementation approval and result acceptance in separate invocations. Snapshot all fixture files at every gate; check actual reference paths and tool side effects. For discovery probes use `--mode rpc --no-session`, send `{"type":"get_commands"}`, inspect the response and terminate the process; compare trusted and ignored-resource starts without sending model prompts. Wipe the disposable credential copy after evaluation; do not publish auth or raw session payloads.
+
+Limits: one published revision, installer/Pi/model version, guided toy Markdown fixtures and project-local copy installations. Fresh npm executable downloads, interactive installation prompts, TUI completion/rendering, `/reload`, global/symlink installations, model-autonomous skill selection and project-init/agent-docs/writing-agents-md runtime usage were not exercised here. All six packages were installed and compared, but only the three workflow entrypoints above were invoked. Backend/failure/concurrency evidence remains bounded by the earlier evaluations; this adds no MCP or race-free guarantee.
+
 ## Evaluated source fingerprints
 
 SHA-256 identifies the instruction versions used, independent of the dirty checkout's commit:
@@ -282,6 +321,6 @@ SHA-256 identifies the instruction versions used, independent of the dirty check
 - Atomic/race-free claims, lost-update protection for arbitrary writes, filesystem-internal read-modify-write races, stress/fairness guarantees, real port/service/cache-corruption interference or interruption during a write/check. The independent pilot above establishes only its observed disjoint-workflow baseline, competing exact-match claims, stale-patch refusal against a direct peer and exclusive-file test-resource failure/approved isolation recovery.
 - Review-discovered product-defect remediation/material scope reapproval, failed/inconclusive follow-up lookup, repeated publication errors, older companion versions or ADR-companion routing. Installed documentation/review companions, blocking environmental review gates and non-blocking publication/reuse/authorization/lost-response retry are established only within the guided companion cases above; neither those nor the earlier fallback cases guarantee general review quality or compatibility.
 - CLI summary/completion/release failure recovery, lost responses, denied writes, unreadable readbacks, dependency cycles/transitive graphs or dependencies changing during implementation. Actual Backlog.md 1.55.3 completion/release and unfinished/missing/satisfied native dependency cases are established only within the guided CLI evaluations above. MCP tracking, other CLIs/versions/providers/models, hosted enforcement and arbitrary backend compatibility remain unverified.
-- Default installed autodiscovery, global/symlink installations or remote README `npx skills add` retrieval of these unpushed sources. Existing user-global installed skills were not updated.
+- Global/symlink installations, fresh npm CLI downloads, interactive installation/TUI behavior and `/reload`. Published remote retrieval and trusted project-local autodiscovery are established only within the bounded evaluation above. Existing user-global installed skills were not updated.
 
 Keep the legacy prompts until the remaining replacement verification and migration gates in [TODO](../../TODO.md) are met.

@@ -10,7 +10,7 @@ Contains reusable but loosely related:
 Not meant as one bulk-installable package. Pieces used selectively.
 
 ## Planning
-- [TODO](TODO.md) — remaining workflow work; `refine`, `implement`, shared tracking instructions and engineering-readiness review mode are present in source. End-to-end verification and prompt migration remain pending.
+- [TODO](TODO.md) — remaining workflow work; `refine`, `implement`, shared tracking instructions and engineering-readiness review mode are published and have bounded installation/workflow verification. Prompt migration remains pending.
 
 ## What lives here
 - `skills/writing-agents-md/` — skill for writing/reviewing `AGENTS.md`
@@ -49,6 +49,14 @@ npx skills add Bruschkov/practical-agent-stuff --skill "refine"
 npx skills add Bruschkov/practical-agent-stuff --skill "implement"
 ```
 
+For a non-interactive, project-local Pi installation, run from the target project and add `--agent pi -y`, for example:
+
+```bash
+npx skills add Bruschkov/practical-agent-stuff --skill "refine" --agent pi -y
+```
+
+With `skills` 1.9.1, Pi installs are regular-file copies under `.agents/skills/<name>/`; no `--copy` flag is needed. Trust the reviewed project resources when Pi asks, then restart Pi or use `/reload`. Ignoring project resources prevents discovery of these skills (`--no-approve` does this in non-interactive runs). An installed skill can coexist with older user-global skills; a separate `--agent-dir` alone does not hide `~/.agents/skills/`. Global and symlink installation modes remain unverified; existing global copies are not updated by a project-local install.
+
 For `project-init`, also install `agent-docs` using the command above. In the target project, invoke `/skill:project-init` (restart Pi or use `/reload` after installation). It inspects existing files, interviews in small rounds, and waits for confirmation before loading `agent-docs` and following its `init` workflow. Existing and greenfield projects are supported; no application scaffolding or installation is performed. Cancellation before confirmation leaves the project unchanged. If `agent-docs` is missing, it stops and explains the prerequisite.
 
 For `engineering-ready`, install or update the skill, then restart Pi or use `/reload`:
@@ -67,7 +75,7 @@ For `implement`, invoke `/skill:implement` to select the next coherent, ready, u
 
 After implementing and running authorized checks, it waits for explicit user acceptance. Acceptance triggers the approved bounded wrap-up: reconcile durable context, run read-only affected-area engineering-readiness review, record non-blocking follow-ups, verify completion status and release this session's claim. Installed documentation/review skills are optional integrations; bounded direct fallbacks are included. Material new decisions, blocking findings or failed tracking writes pause completion; acceptance never authorizes unrelated remediation. Commit/push stays manual, no task branch/PR is required, and it stops after the batch.
 
-Each workflow skill bundles its own shared reference; neither requires the other or a sibling installation. Separately installed versions do not synchronize automatically. See `refine`'s [intake instructions](skills/refine/references/handoff-intake.md) and [scenarios](skills/refine/references/verification.md), and `implement`'s [wrap-up procedure](skills/implement/references/wrap-up.md) and [scenarios](skills/implement/references/verification.md). Structural tests do not establish backend, installer, agent or concurrency behavior. [Executed smoke evaluations](tests/skills/workflow.evaluations.md) cover guided Markdown flows, selective local copy installation with explicit-path invocation, and basic local Backlog.md CLI publication/claim/pause; broader failure, concurrency and remote-install verification remain pending. Publish/push before installing the new skills from the remote repository, then restart Pi or use `/reload`.
+Each workflow skill bundles its own shared reference; neither requires the other or a sibling installation. Separately installed versions do not synchronize automatically. See `refine`'s [intake instructions](skills/refine/references/handoff-intake.md) and [scenarios](skills/refine/references/verification.md), and `implement`'s [wrap-up procedure](skills/implement/references/wrap-up.md) and [scenarios](skills/implement/references/verification.md). Structural tests do not establish backend, installer, agent or concurrency behavior. [Executed evaluations](tests/skills/workflow.evaluations.md) cover bounded guided Markdown lifecycle/recovery, local Backlog.md CLI completion/dependencies, a shared-checkout pilot, and published remote installation with normal project-skill discovery. All six selective remote installs and the all-skills install were checked; normal `/skill:` usage was exercised for `refine`, `implement` and engineering-readiness review. These observations do not establish MCP support, race-free coordination, global/symlink installation or general compatibility. Publish/push future source changes before installing them remotely, then restart Pi or use `/reload`.
 
 After repo path changes, reinstall affected skills if old lock entries point at removed paths.
 
