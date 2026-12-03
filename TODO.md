@@ -1,6 +1,8 @@
 # TODO
 
-Build a TODO-first, backend-neutral refinement and implementation workflow. Shared tracking instructions, `refine`, `implement`, and engineering-readiness review mode are in place in source. Guided smoke evaluations, local copy-install checks, injected Markdown publication-recovery checks, controlled selection/edit/interruption/takeover evaluations, and acceptance/completion-failure lifecycle checks passed. Remaining work: review/companion integration, CLI completion/dependencies, independent parallel pilot, published installation verification and prompt migration.
+Build a TODO-first, backend-neutral refinement and implementation workflow. Source skills and guided Markdown evaluations, including installed-companion wrap-up and review/follow-up recovery, are complete. Evaluation evidence and limits: `tests/skills/workflow.evaluations.md`.
+
+Remaining work: CLI completion/dependencies, independent parallel pilot, published installation verification and prompt migration.
 
 ## 1. Establish shared work-tracking instructions
 
@@ -40,7 +42,7 @@ Build a TODO-first, backend-neutral refinement and implementation workflow. Shar
 - [x] Inject runtime partial-write, lost-response and archive failures; verify recovery without duplicate publication or premature archival. Verified injected Markdown mapping-write, lost-create-response and archive failures; evidence and coverage limits in `tests/skills/workflow.evaluations.md`.
 - [x] Exercise dependency blocking, overlapping claims, concurrent unrelated edits and interruption/confirmed takeover. Passed guided Markdown/Git evaluations with controlled post-plan edits and actual process-kill recovery; evidence and limits in `tests/skills/workflow.evaluations.md`.
 - [x] Exercise rejected/conditional result acceptance and failed required checks, completion writes and claim-release updates. Passed guided Markdown lifecycle/retry evaluations; evidence and coverage limits in `tests/skills/workflow.evaluations.md`.
-- [ ] Exercise blocking/non-blocking review findings, follow-up publication/retry and wrap-up through installed companion skills.
+- [x] Exercise blocking/non-blocking review findings, follow-up publication/retry and wrap-up through installed companion skills. Passed 21 guided Markdown invocations covering a blocking environmental gate, follow-up publication/reuse/approval/lost-response recovery and read-only review. Evidence and limits: `tests/skills/workflow.evaluations.md`.
 - [ ] Complete actual CLI ticket completion/release and dependency checks. MCP tracking remains unverified.
 - [ ] Pilot independent parallel work in one checkout, including competing claims, edits between inspection and patch, and shared-test-resource interference. Controlled inter-turn edits are verified, not independent concurrency; document observed limits instead of claiming race-free coordination.
 - [x] Verify selective local `skills` copy installation, shared-reference resolution, and explicit-path invocation from disposable installed locations for each workflow skill independently.
