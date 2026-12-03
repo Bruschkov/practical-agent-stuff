@@ -1,6 +1,6 @@
 # TODO
 
-Build a TODO-first, backend-neutral refinement and implementation workflow. Shared tracking instructions, `refine`, `implement`, and engineering-readiness review mode are in place in source. Guided smoke evaluations, local copy-install checks and injected Markdown publication-recovery checks passed; remaining lifecycle/concurrency verification and prompt migration are pending.
+Build a TODO-first, backend-neutral refinement and implementation workflow. Shared tracking instructions, `refine`, `implement`, and engineering-readiness review mode are in place in source. Guided smoke evaluations, local copy-install checks, injected Markdown publication-recovery checks, and controlled selection/edit/interruption/takeover evaluations passed. Remaining work: acceptance/failure lifecycle checks, review/companion integration, CLI completion/dependencies, independent parallel pilot, published installation verification and prompt migration.
 
 ## 1. Establish shared work-tracking instructions
 
@@ -38,11 +38,11 @@ Build a TODO-first, backend-neutral refinement and implementation workflow. Shar
 - [x] Run guided Markdown publication/implementation and local Backlog.md CLI discovery, publication, claim/state-write and pause evaluations; verify missing-capability and ambiguous-source refusal without claiming other backend support.
 - [x] Exercise Markdown publication/plan/acceptance gates, custom-inbox handoff priority, seeded partial-intake recovery, preservation of fixed unrelated text, and successful automatic wrap-up via the bundled fallback.
 - [x] Inject runtime partial-write, lost-response and archive failures; verify recovery without duplicate publication or premature archival. Verified injected Markdown mapping-write, lost-create-response and archive failures; evidence and coverage limits in `tests/skills/workflow.evaluations.md`.
-- [ ] Exercise dependency blocking, overlapping claims, concurrent unrelated edits and interruption/confirmed takeover.
+- [x] Exercise dependency blocking, overlapping claims, concurrent unrelated edits and interruption/confirmed takeover. Passed guided Markdown/Git evaluations with controlled post-plan edits and actual process-kill recovery; evidence and limits in `tests/skills/workflow.evaluations.md`.
 - [ ] Exercise rejected/conditional result acceptance and failed required checks, completion writes and claim-release updates.
 - [ ] Exercise blocking/non-blocking review findings, follow-up publication/retry and wrap-up through installed companion skills.
 - [ ] Complete actual CLI ticket completion/release and dependency checks. MCP tracking remains unverified.
-- [ ] Pilot independent parallel work in one checkout; document observed limits instead of claiming race-free coordination.
+- [ ] Pilot independent parallel work in one checkout, including competing claims, edits between inspection and patch, and shared-test-resource interference. Controlled inter-turn edits are verified, not independent concurrency; document observed limits instead of claiming race-free coordination.
 - [x] Verify selective local `skills` copy installation, shared-reference resolution, and explicit-path invocation from disposable installed locations for each workflow skill independently.
 - [ ] Verify conventional installed discovery and remote README installation/usage examples after publication; global/symlink installations remain unverified and existing user-global copies unchanged.
 - [ ] Once replacements are verified, delete all seven prompt templates: `backlog-from-requirement`, `backlog-from-handoff`, `backlog-start-task`, `todo_next`, `todo_create`, `update_todo`, and `update_context`. Use `refine` for work creation, `implement` for execution and wrap-up, and `agent-docs` for standalone context maintenance. Remove obsolete prompt installation/docs references; document cleanup of installed copies or symlinks. Keep no redundant prompt wrappers.
