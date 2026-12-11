@@ -1,5 +1,6 @@
 ---
 name: agent-docs
+user-invocable: true
 description: "Initialize and maintain agent-facing project documentation: AGENTS.md as concise root entrypoint, .agents/docs/ as base directory for all other agent-facing documentation, ADR placement/indexing, doc audits, and link hygiene. Use when bootstrapping, reorganizing, or updating docs meant to guide coding agents across future tasks."
 ---
 
@@ -16,7 +17,7 @@ Use via natural language or skill command:
 ```text
 /skill:agent-docs init
 /skill:agent-docs audit
-/skill:agent-docs maintain after this session
+/skill:agent-docs update-context
 /skill:agent-docs migrate existing docs
 /skill:agent-docs add ADR support
 ```
@@ -24,7 +25,8 @@ Use via natural language or skill command:
 Intent mapping:
 - **init/bootstrap**: create or repair `AGENTS.md`, `.agents/docs/README.md`, and ADR location.
 - **audit/review**: check docs freshness, structure, links, ADR setup, command accuracy.
-- **maintain/update**: update docs affected by code/config/workflow changes.
+- **update-context**: reconcile durable context from this session using [session maintenance](references/update-context.md), without bootstrapping or a full audit.
+- **maintain/update**: update docs affected by code/config/workflow changes; for session wrap-up, use the same session maintenance workflow.
 - **migrate/reorganize**: move agent-facing docs into `.agents/docs/` and update links.
 - **adr/decision support**: establish/link `.agents/docs/decisions/`; use external ADR skill if available.
 

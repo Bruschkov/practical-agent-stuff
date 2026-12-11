@@ -113,6 +113,12 @@ Devflow (formerly `backlog-workflow`) is no longer shipped or supported. Before 
 Historical source and tests are available at commit `7592e4e2240a155e7601bec4e1faa3a528065796`.
 
 
+## Lightweight context updates
+
+`agent-docs` includes `/skill:agent-docs update-context` for session wrap-up: reconcile durable context, prune verified stale guidance, check affected links and report briefly. It does not start a full audit, bootstrap docs, update TODOs or require `refine`/`implement`. Natural language such as “update context from this session” works too.
+
+The skill declares `user-invocable: true` for Crush command discovery; select `user:agent-docs` and pass `update-context`. Command syntax differs by agent. Publish source changes before updating GitHub-installed copies. Existing `update_context` prompt installations remain usable; this change does not remove them or retire the other prompts.
+
 ## Prompt workflow
 Prompt templates in `prompts/` are source of truth.
 
