@@ -14,7 +14,7 @@ test("implement: compact discoverable entrypoint links tracking, wrap-up and sce
 		assert.ok(source.includes(`(references/${reference})`));
 	}
 	const headings = [
-		"## 3. Claim, inspect and approve the plan",
+		"## 3. Inspect and approve the plan, then claim",
 		"## 4. Implement and verify interactively",
 		"## 5. Obtain explicit result acceptance",
 		"## 6. Wrap up, verify tracking and stop",

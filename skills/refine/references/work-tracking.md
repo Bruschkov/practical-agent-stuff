@@ -28,18 +28,22 @@ Use a configured handoff inbox as intake, not automatically as a second backlog.
 - Treat work as ready only when its goal, boundaries and acceptance criteria are clear enough to implement and verify, material decisions are resolved, and the user has approved its publication. A checkbox or ticket label alone does not establish readiness.
 - Record only actual dependencies. Follow documented order and explicit user selection, but never silently override an unmet prerequisite, active conflicting claim, or unresolved scope decision. Missing/unknown dependency status is not evidence that it is satisfied. Offer safe independent work or stop.
 - Map readiness, active work, blocked progress and completion onto the source's actual states and fields. Do not invent ticket states or require new backend fields. Markdown checkboxes can stay incomplete while concise adjacent notes carry readiness, claims, blockers and progress.
-- If required information has no established home, propose the smallest source-native note/comment convention and obtain agreement before adding it. Do not create a separate claims service, tracking database, or mandatory folder layout.
+- If claim/progress information has no established home, use the default work note convention in §3 without asking; state it in the plan. For other missing information, propose the smallest source-native note/comment convention and obtain agreement before adding it. Do not create a separate claims service, tracking database, or mandatory folder layout.
 - Keep progress factual: completed scope, remaining scope, checks and results, blockers, relevant files, and next action. Distinguish proposed, approved, implemented, verified and user-accepted work; they are not interchangeable.
 - Mark done only after explicit user acceptance, required checks and durable-context reconciliation succeed. Include the affected-area engineering-readiness review when required by `implement`; keep non-blocking findings as follow-up work rather than expanding the accepted batch. Do not impose commits, pushes, task branches or PRs as completion requirements unless the project/user actually requires them.
 
 ## 3. Claim before implementation
 
-Claims are advisory coordination records, not atomic locks or proof that a checkout is safe. Use the authoritative source's existing assignment/comment/notes convention; agree a minimal source-native convention if absent.
+Claims are advisory coordination records, not atomic locks or proof that a checkout is safe. Use the authoritative source's existing assignment/comment/notes convention. If none exists, use this default without asking for agreement:
+
+- Markdown: one indented note directly under the item, updated in place: `  - Claim: <state> · <session> · <time> · scope: <paths|unknown> · next: <action>`. `<state>` is `active`, `paused`, `blocked` or `released`. Add progress, checks and blockers as further indented `  - Progress: …` lines; leave the checkbox to mark completion.
+- Ticket tracker: the tracker's native assignee and active state where they exist, plus a comment using the same `Claim: …` line. Do not invent states or fields.
+- Session: a real available session identifier; otherwise a label `<agent>-<YYYYMMDD-HHMM>` from the claim time. Say which was used; do not present a label as a tool-provided identity.
 
 Record enough to coordinate:
 
 - Selected item or coherent batch references.
-- Owner and session identity: use a real available session identifier, or agree a distinguishable label with the user; do not invent a tool-provided identity.
+- Owner and session identity, as defined above.
 - Expected file/directory scope, including tests, config and shared integration files; explicitly note unknown scope. An unknown scope cannot be assumed disjoint.
 - Claim/update time with timezone, current progress/blockers, and the next action. A timestamp aids review; age alone never grants takeover permission.
 
