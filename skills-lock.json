@@ -1,17 +1,24 @@
 {
-  "version": 1,
   "skills": {
+    "create-skill": {
+      "commit": "33762551d4dfa2e757fa1b43417c7dab528a215f",
+      "computedHash": "386ffca6b7124d41673c492f53f5e8305d776925e8d84e5253290d19eb57a083",
+      "skillPath": "skills/create-skill/SKILL.md",
+      "source": "siviter-xyz/dot-agent",
+      "sourceType": "github"
+    },
     "typescript-advanced-types": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "computedHash": "869a42ecef3fff1d3ed0c8e19844ab6e92e1e558da167d308678215f02861922",
       "skillPath": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
-      "computedHash": "3a3be8c925f96ac4e1280db28a01677e7ca5197f3792de2bbf35ab3bb324b6dd"
+      "source": "wshobson/agents",
+      "sourceType": "github"
     },
     "zod": {
-      "source": "pproenca/dot-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/.curated/zod/SKILL.md",
-      "computedHash": "e5d8e35002d0d6b03db0b0daad54e1b82c9c10804f8a745025c07db5ea685655"
+      "source": "pproenca/dot-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

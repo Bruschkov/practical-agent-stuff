@@ -1,6 +1,7 @@
 ---
 name: refine
 description: Refines incoming handoffs, ideas or unclear work into approved, ready TODO items or tickets using the project's existing work source. Use to clarify requirements, define coherent scope and acceptance criteria, or resume partial handoff intake without duplicating work.
+user-invocable: true
 ---
 
 # Refine

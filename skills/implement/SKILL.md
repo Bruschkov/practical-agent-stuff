@@ -1,6 +1,7 @@
 ---
 name: implement
 description: Implements a coherent, ready TODO or ticket batch using the project's existing work source, with advisory claims, plan approval, explicit user acceptance and automatic bounded wrap-up. Use to select the next safe work, implement a selected item, or resume interrupted implementation without taking over another session silently.
+user-invocable: true
 ---
 
 # Implement

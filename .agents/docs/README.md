@@ -4,12 +4,12 @@ Repo operating manual for future coding agents.
 
 ## Read when
 - Starting work in this repo.
-- Adding or changing skills, prompt templates, Pi extensions, tests, or agent docs.
+- Adding or changing skills, Pi extensions, tests, or agent docs.
 
 ## Map
 - Root entrypoint: [`../../AGENTS.md`](../../AGENTS.md)
 - ADR index: [`decisions/README.md`](decisions/README.md)
-- Repo overview and install notes: [`../../README.md`](../../README.md)
+- Repo overview, install notes and legacy prompt migration/cleanup: [`../../README.md`](../../README.md)
 - Engineering-readiness skill: [`../../skills/engineering-ready/SKILL.md`](../../skills/engineering-ready/SKILL.md) — approved setup or read-only full-project/affected-area review; review workflow, Python reference and evaluation scenarios bundled within the skill.
 - Backlog handoff extension docs: [`../../pi-extensions/backlog-handoff/README.md`](../../pi-extensions/backlog-handoff/README.md)
 - Refinement skill: [`../../skills/refine/SKILL.md`](../../skills/refine/SKILL.md) — standalone handoff-first refinement with approval, source/item traceability and partial-publication recovery; intake instructions and evaluation scenarios are bundled.

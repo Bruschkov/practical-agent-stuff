@@ -2,7 +2,7 @@
 
 Build a TODO-first, backend-neutral refinement and implementation workflow. Source skills, guided Markdown evaluations and Backlog.md CLI completion/dependency checks are complete. Evaluation evidence and limits: `tests/skills/workflow.evaluations.md`.
 
-Next ready batch: retire the seven legacy prompt templates and finish migration documentation; the published-installation prerequisite is complete. Handoff configuration ergonomics remain deferred. Global/symlink installations and MCP tracking remain unverified; evaluation evidence and limits stay in `tests/skills/workflow.evaluations.md`.
+Current batch implemented, awaiting result acceptance: the seven legacy prompt templates are removed, migration/installed-copy cleanup is documented, and retirement checks plus the full repository suite pass (19/19). The §5 retirement checkbox remains pending acceptance; the published-installation prerequisite is complete. Handoff configuration ergonomics remain deferred. Global/symlink installations and MCP tracking remain unverified; evaluation evidence and limits stay in `tests/skills/workflow.evaluations.md`.
 
 ## 1. Establish shared work-tracking instructions
 

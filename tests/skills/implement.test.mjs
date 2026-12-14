@@ -8,7 +8,7 @@ const skillDir = path.resolve(import.meta.dirname, "..", "..", "skills", "implem
 
 test("implement: compact discoverable entrypoint links tracking, wrap-up and scenarios", async () => {
 	const source = await readFile(path.join(skillDir, "SKILL.md"), "utf8");
-	assert.match(source, /^---\nname: implement\ndescription: [^\n]+\n---/);
+	assert.match(source, /^---\nname: implement\ndescription: [^\n]+\nuser-invocable: true\n---/);
 	assert.ok(source.split("\n").length < 200);
 	for (const reference of ["work-tracking.md", "wrap-up.md", "verification.md"]) {
 		assert.ok(source.includes(`(references/${reference})`));

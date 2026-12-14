@@ -8,7 +8,7 @@ const skillDir = path.resolve(import.meta.dirname, "..", "..", "skills", "refine
 
 test("refine: compact discoverable entrypoint links the shared and intake workflows", async () => {
 	const source = await readFile(path.join(skillDir, "SKILL.md"), "utf8");
-	assert.match(source, /^---\nname: refine\ndescription: [^\n]+\n---/);
+	assert.match(source, /^---\nname: refine\ndescription: [^\n]+\nuser-invocable: true\n---/);
 	assert.ok(source.split("\n").length < 200);
 	assert.ok(source.includes("(references/work-tracking.md)"));
 	assert.ok(source.includes("(references/handoff-intake.md)"));

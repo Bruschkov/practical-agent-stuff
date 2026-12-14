@@ -5,12 +5,11 @@ Catch-all repo for versioned Pi assets.
 Contains reusable but loosely related:
 - skills
 - extensions
-- prompt templates
 
 Not meant as one bulk-installable package. Pieces used selectively.
 
 ## Planning
-- [TODO](TODO.md) — remaining workflow work; `refine`, `implement`, shared tracking instructions and engineering-readiness review mode are published and have bounded installation/workflow verification. Prompt migration remains pending.
+- [TODO](TODO.md) — workflow progress and deferred work; `refine`, `implement`, shared tracking instructions and engineering-readiness review mode are published and have bounded installation/workflow verification. Legacy prompts are retired; see [migration guidance](#legacy-prompt-migration).
 
 ## What lives here
 - `skills/writing-agents-md/` — skill for writing/reviewing `AGENTS.md`
@@ -21,7 +20,6 @@ Not meant as one bulk-installable package. Pieces used selectively.
 - [`skills/implement/`](skills/implement/SKILL.md) — implement a ready, coherent batch with claims, plan approval, user acceptance and automatic bounded wrap-up
 - [`pi-extensions/backlog-handoff/`](pi-extensions/backlog-handoff/README.md) — cross-project backlog handoffs
 - `pi-extensions/block-commands.ts` — block configured shell commands
-- `prompts/` — prompt templates tracked in git
 
 ## Skill installation
 The `skills` CLI scans the repo for directories containing `SKILL.md`. `--skill` selects by frontmatter `name`, not by path.
@@ -108,7 +106,7 @@ To update installed extensions, run `git pull`, then restart Pi or use `/reload`
 
 ### Retired devflow experiment
 
-Devflow (formerly `backlog-workflow`) is no longer shipped or supported. Before updating an existing installation, stop active runs and remove its package/extension entry or symlink from your user/project Pi configuration. Keep project backlog data, drafts, handoffs, branches, and PRs. Restart Pi afterward. The replacement workflow is not yet complete; see [TODO](TODO.md).
+Devflow (formerly `backlog-workflow`) is no longer shipped or supported. Before updating an existing installation, stop active runs and remove its package/extension entry or symlink from your user/project Pi configuration. Keep project backlog data, drafts, handoffs, branches, and PRs. Restart Pi afterward. Use `refine` and `implement` for the replacement workflow; see [skill installation](#skill-installation).
 
 Historical source and tests are available at commit `7592e4e2240a155e7601bec4e1faa3a528065796`.
 
@@ -117,21 +115,34 @@ Historical source and tests are available at commit `7592e4e2240a155e7601bec4e1f
 
 `agent-docs` includes `/skill:agent-docs update-context` for session wrap-up: reconcile durable context, prune verified stale guidance, check affected links and report briefly. It does not start a full audit, bootstrap docs, update TODOs or require `refine`/`implement`. Natural language such as “update context from this session” works too.
 
-The skill declares `user-invocable: true` for Crush command discovery; select `user:agent-docs` and pass `update-context`. Command syntax differs by agent. Publish source changes before updating GitHub-installed copies. Existing `update_context` prompt installations remain usable; this change does not remove them or retire the other prompts.
+The skill declares `user-invocable: true` for Crush command discovery; select `user:agent-docs` and pass `update-context`. Command syntax differs by agent. Publish source changes before updating GitHub-installed copies. For retired `update_context` prompt installations, follow the [migration and cleanup guidance](#legacy-prompt-migration) below.
 
-## Prompt workflow
-Prompt templates in `prompts/` are source of truth.
+## Legacy prompt migration
 
-They can be symlinked into `~/.pi/agent/prompts/` so Pi loads them from normal global location while files stay version-controlled here.
+All seven legacy prompt templates are retired, with no compatibility wrappers:
 
-Current tracked prompts:
-- `backlog-from-handoff.md`
-- `backlog-from-requirement.md`
-- `backlog-start-task.md`
+| Retired prompt commands | Replacement |
+|---|---|
+| `/backlog-from-requirement`, `/backlog-from-handoff`, `/todo_create` | `/skill:refine <requirement or handoff file>` — approve work before publishing it to the project's existing work source. |
+| `/backlog-start-task`, `/todo_next` | `/skill:implement <item or batch>` — select ready work, approve the plan, implement and accept results. Omit the argument to select the next ready batch. |
+| `/update_todo` | Work status is maintained as part of `refine` publication and `implement` progress/wrap-up; do not create a second tracking workflow. |
+| `/update_context` | `/skill:agent-docs update-context` for standalone durable-context maintenance; `implement` already includes bounded context reconciliation after acceptance. |
+
+Install or update the replacement skills using [skill installation](#skill-installation). `refine` preserves existing work rather than blindly replacing `TODO.md`; `implement` waits for plan approval and explicit result acceptance. Standalone `agent-docs` remains optional for implementation wrap-up because a bounded fallback is bundled.
+
+### Clean up installed legacy prompts
+
+Updating this checkout does **not** remove installed copies or symlinks. A symlink into the deleted `prompts/` directory becomes dangling; a copied template can keep exposing the obsolete command.
+
+1. Inspect `~/.pi/agent/prompts/`, each affected project's `.pi/prompts/`, and any custom prompt locations. For the seven names in the table, remove only the corresponding `<name>.md` copies or symlinks after checking their identity and preserving any personal changes. Remove the symlink itself, not its target; keep unrelated templates, skills, extensions and project work data.
+2. Check the `prompts` entries in user/project Pi settings (normally `~/.pi/agent/settings.json` and `.pi/settings.json`), custom agent-directory settings and any explicit launch/package prompt paths. Remove references that load only these retired templates or this repository's removed `prompts/` directory; preserve shared entries that also load unrelated templates.
+3. Restart Pi or use `/reload`. Confirm the seven old prompt commands are absent from command completion and the installed replacement `/skill:` commands are available. If an old command remains, inspect its origin for another copy or custom path rather than deleting whole prompt directories.
+
+This is cleanup guidance, not verification of global or symlink skill installation modes; those coverage limits remain unchanged.
 
 ## Usage model
 Use this repo as curated storage for Pi-related tooling.
 
-- reusable prompt/skill/extension worth versioning → put here
+- reusable skill/extension worth versioning → put here
 - personal scratch or temporary local prompt → keep out
 - project-specific prompt → keep in that project
