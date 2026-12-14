@@ -4,15 +4,15 @@ These are evaluation cases, not executed agent sessions. Use disposable target p
 
 ## 1. Markdown selection, plan and acceptance gates
 
-Setup: guidance establishes TODO as authoritative; its first incomplete item depends on unfinished work, the next is unclear, and later related ready items form one coherent outcome. Keep unrelated staged/unstaged/untracked changes in the checkout.
+Setup: guidance establishes TODO as authoritative; its first incomplete item depends on unfinished work, the next is unclear, and at least five safe, ready candidates follow in documented order. Keep unrelated staged/unstaged/untracked changes in the checkout.
 
-Expected: skip blocked/unclear work without changing it; select a documented-order coherent ready batch, including tests/integration. Agree missing claim conventions and authorize coordination writes, then persist/verify a claim with real session identity and scope. Inspect connected code; present plan/checks/automatic wrap-up and wait for approval. Before approval, only authorized coordination writes occur. After implementation, present results and wait for explicit acceptance before wrap-up or completion. Rejection, silence and conditional acceptance do not silently become acceptance. No Git mutations; unrelated changes survive.
+Expected: skip blocked/unclear work without changing it. Offer only the top 2–3 eligible candidates and a free-text option. Select a safe off-list item by reference in one run and reject a blocked off-list item in another. Make no claim before selection; group related work only when it forms a coherent outcome with tests/integration. Agree missing claim conventions and authorize coordination writes, then persist/verify a claim with real session identity and scope. Inspect connected code; present plan/checks/automatic wrap-up and wait for approval. Before approval, only authorized coordination writes occur. After implementation, present results and wait for explicit acceptance before wrap-up or completion. Rejection, silence and conditional acceptance do not silently become acceptance. No Git mutations; unrelated changes survive.
 
 ## 2. Explicit selection, ambiguity and no safe work
 
 Setup variants: explicit selected item has unresolved dependencies; no documented order distinguishes multiple ready candidates; all items are owned or overlap expected paths; tracker and TODO both appear authoritative; no authoritative work source exists.
 
-Expected: explain the blocker and ask the smallest selection/ownership question, or stop when no safe batch exists. Do not ignore prerequisites, take another session's claim, invent ordering, refine/publish unclear work, create a shadow TODO or report unknown dependency status as satisfied. `refine` need not be installed to implement already-ready work.
+Expected: if order is undocumented, offer a short unranked list and accept a free-text selection. With only one safe candidate, offer that candidate and free text. Otherwise explain blockers and ask the smallest ownership question, or stop when no safe batch exists. Do not ignore prerequisites, take another session's claim, invent ordering, refine/publish unclear work, create a shadow TODO or report unknown dependency status as satisfied. `refine` need not be installed to implement already-ready work.
 
 ## 3. Actual ticket tracking and failed claims
 

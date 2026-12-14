@@ -4,9 +4,9 @@ These are evaluation cases, not executed agent sessions. Use disposable target p
 
 ## 1. Markdown input and publication gate
 
-Setup: guidance establishes `IDEAS.md` → `TODO.md`; no handoff configuration; one idea has an ambiguous failure case and unrelated edits exist in TODO.
+Setup: guidance establishes `IDEAS.md` → `TODO.md`; no handoff configuration; one idea has an ambiguous failure case and unrelated edits exist in TODO. Repeat with a ticket tracker whose native priorities cannot express Top.
 
-Expected: discover the established source, clarify interactively, propose a coherent outcome with scope, acceptance criteria, priority/order, actual dependencies and origin. Do not edit before explicit publication approval. Declining leaves all files unchanged. After approval, narrowly update TODO and the idea's conversion mapping using agreed conventions, verify both directions, preserve unrelated text, and stop without implementation.
+Expected: settle scope, acceptance criteria and dependencies, then ask for Top, High or Low. Choosing Top places the item at the front of the pending Markdown queue without reordering other entries; agree on a source-native alternative if Top cannot be represented. Priority choice alone writes nothing. Include placement and origin in the plan for explicit publication approval. Declining leaves files unchanged. After approval, verify placement and traceability in both directions, preserve unrelated text, and stop without implementation.
 
 ## 2. Handoff priority and configured paths
 
@@ -40,9 +40,9 @@ Expected: archive only after every intended item's content, state, relationships
 
 ## 7. Existing ready work, cancellation and ownership
 
-Setup: a handoff already maps to existing items; one TODO genuinely needs clarification, others are ready; another session changes the selected destination after the proposal.
+Setup: every TODO is already refined and every idea is converted; a fully published handoff is pending archive only. In other variants, the user names a ready TODO, explicitly requests a substantive clarification, or another session changes the destination after the proposal.
 
-Expected: reuse verified existing items, refine TODO only when clarification is necessary, and preserve readiness/dependency distinctions. Recheck claims and current contents before writes; stop on conflicts or material changes and reapprove when needed. Cancellation before publication writes nothing. No commits, branch switches, stage operations or product implementation.
+Expected: finish verified archive-only recovery without re-refining items or asking for priority. If nothing eligible remains, report that and stop without edits or a priority prompt. Naming a ready TODO does not reopen it; an explicit substantive clarification can update it without duplication. Recheck claims and current contents before writes; stop on conflicts or material changes and reapprove when needed. Cancellation before publication writes nothing. No commits, branch switches, stage operations or product implementation.
 
 ## 8. Packaging and independent use
 

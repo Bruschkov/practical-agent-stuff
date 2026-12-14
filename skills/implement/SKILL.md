@@ -25,8 +25,8 @@ Follow their discovery rules for project identity, authoritative source, native 
 ## 2. Select a safe, coherent batch
 
 - Honor an explicit item/batch selection only after checking readiness, actual prerequisites, ownership and expected file overlap. A leading `@` on a supplied file path is reference syntax, not part of its filename.
-- Otherwise start with the next ready, unblocked work in the source's documented order. Include related subsequent items only when they form one session-sized, verifiable outcome, including callers, tests and integration. Prefer complete vertical slices over isolated chores; no fixed task quota.
-- Skip claims owned by another session and overlapping or unknown file scope. Do not bypass dependencies or infer satisfaction from missing status. If order is undocumented and materially affects selection, ask which batch to take.
+- Without an explicit selection, offer the top 2–3 safe, ready candidates in the source's documented order (fewer if fewer qualify), with a reference and short label for each. If no order is documented, present an unranked shortlist. Always let the user specify another existing item or batch in free text. Wait for their choice before claiming, and apply the same checks to off-list choices.
+- Skip claims owned by another session and overlapping or unknown file scope. Do not bypass dependencies or infer satisfaction from missing status. Include related items only when they form one session-sized, verifiable outcome with callers, tests and integration; the shortlist size is not a batch quota.
 - Stop if nothing safe and ready exists. Identify the blocker or clarification needed; suggest refinement or independent work without silently rewriting/publishing it.
 - For interrupted work, reread the source, claims, dependencies and actual files before continuing. A different session identity requires confirmed takeover and confirmation that the previous session stopped or coordinated its edits; elapsed time is not permission.
 
