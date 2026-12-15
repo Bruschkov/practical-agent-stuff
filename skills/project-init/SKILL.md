@@ -63,3 +63,4 @@ After confirmation:
    ```
 
 6. Keep undecided stack/architecture and unverified commands explicit, not invented. Stay within documentation-only authorization. Report files changed, checks actually performed, and remaining unknowns using `agent-docs`' output format.
+7. If the installed `engineering-ready` skill is available and the repository lacks tooling, Git hooks or CI, suggest `/skill:engineering-ready` as an optional next step. Do not run it; its setup needs its own approval.

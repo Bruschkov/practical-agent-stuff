@@ -8,7 +8,7 @@ const skillDir = path.resolve(import.meta.dirname, "..", "..", "skills", "engine
 
 test("engineering-ready: setup and review remain discoverable in a compact entrypoint", async () => {
 	const source = await readFile(path.join(skillDir, "SKILL.md"), "utf8");
-	assert.match(source, /^---\nname: engineering-ready\ndescription: .*reviews? /);
+	assert.match(source, /^---\nname: engineering-ready\ndescription: [^\n]*reviews? [^\n]+\nuser-invocable: true\n---/);
 	assert.ok(source.split("\n").length < 200);
 	assert.ok(source.includes("## Choose the mode first"));
 	assert.ok(source.includes("## 1. Inspect"));

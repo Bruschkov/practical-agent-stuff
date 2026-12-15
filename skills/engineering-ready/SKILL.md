@@ -1,6 +1,7 @@
 ---
 name: engineering-ready
 description: Establishes or reviews a minimal, stack-aware engineering foundation covering tooling, Git hooks, CI, PR guidance and aligned docs. Use for approved setup or read-only engineering-readiness reviews of a full project or an implementation's affected area.
+user-invocable: true
 ---
 
 # Engineering Ready
